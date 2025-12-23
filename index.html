@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Abin</title>
+
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background-size:cover;
+  background-position:center;
+  transition:background-image 1s ease;
+  color:white;
+}
+.app{
+  max-width:420px;
+  width:92%;
+  padding:24px;
+  text-align:center;
+  animation:fade .8s ease;
+}
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:none}
+}
+h2,h3,p{
+  text-shadow:0 4px 12px rgba(0,0,0,.55)
+}
+button{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(15,40,70,.35);
+  backdrop-filter:blur(12px);
+  color:white;
+  font-size:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+  animation:breath 4s infinite;
+}
+@keyframes breath{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.02)}
+}
+.foto{
+  width:220px;
+  border-radius:14px;
+  margin-bottom:18px;
+  box-shadow:0 12px 30px rgba(0,0,0,.45)
+}
+.quote{
+  animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+.topBtn{
+  position:fixed;
+  top:14px;
+  left:14px;
+  width:auto;
+  padding:10px 14px;
+  font-size:14px;
+}
+.modeBtn{
+  position:fixed;
+  top:14px;
+  right:14px;
+  width:auto;
+  padding:10px 14px;
+}
+</style>
+</head>
+
+<body>
+
+<button class="topBtn" onclick="toggleMusic()">Music</button>
+<button class="modeBtn" onclick="toggleMode()">Mode</button>
+
+<div class="app" id="app"></div>
+
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/06/audio_7a9b1fefab.mp3">
+</audio>
+
+<script>
+/* ================= MODE & BACKGROUND ================= */
+let mode="pagi";
+const bg={
+  pagi:"https://i.imgur.com/r7Fkaz5.jpeg",
+  malam:"https://i.imgur.com/Jv3Jd1m.jpeg"
+};
+function setBg(){
+  document.body.style.backgroundImage=`url(${bg[mode]})`;
+}
+function toggleMode(){
+  mode=mode==="pagi"?"malam":"pagi";
+  setBg();
+}
+
+/* ================= MUSIC ================= */
+const music=document.getElementById("bgm");
+let musicOn=false;
+function toggleMusic(){
+  if(!musicOn){
+    music.volume=.35;
+    music.play();
+    musicOn=true;
+  }else{
+    music.pause();
+    musicOn=false;
+  }
+}
+
+/* ================= QUOTES DATA ================= */
+const allQuotes={
+capekKuliah:[
+"Abin, kuliah memang berat, tapi kamu nggak harus menaklukkannya sekaligus. Pelan-pelan saja.",
+"Jangan terlalu keras ke diri sendiri, kamu sedang belajar, bukan berlomba.",
+"Setiap langkah kecil yang kamu ambil tetap dihitung sebagai usaha.",
+"Kalau hari ini belum maksimal, besok kamu masih punya kesempatan.",
+"Nilai penting, tapi kesehatan hati kamu jauh lebih penting.",
+"Belajar itu proses, bukan pembuktian ke siapa pun.",
+"Kamu boleh istirahat tanpa merasa bersalah.",
+"Jangan bandingkan perjalananmu dengan orang lain, jalannya memang beda.",
+"Abin, kamu cukup fokus menyelesaikan hari ini saja.",
+"Nggak semua hal harus kamu pahami sekarang.",
+"Bertanya dan belajar pelan bukan tanda lemah.",
+"Kamu sudah memilih jalan yang baik, meski kadang terasa berat.",
+"Kuliah itu maraton, bukan lari cepat.",
+"Kamu nggak perlu sempurna untuk tetap layak bangga.",
+"Selama kamu masih mau belajar, kamu sedang berjalan maju.",
+"Jangan lupa jaga diri di tengah semua tuntutan.",
+"Ilmu akan menyusul, asal kamu nggak menyerah pada diri sendiri.",
+"Percaya ya, usaha kecil yang kamu lakukan sedang membentuk masa depanmu.",
+"Kamu nggak sendirian, meski proses ini terasa sepi.",
+"Mba api percaya, kamu akan sampai dengan caramu sendiri."
+],
+capek:[
+"Abin, capek itu wajar. Kamu sudah terlalu sering menahan semuanya sendiri tanpa banyak cerita.",
+"Kalau hari ini rasanya berat banget, kamu nggak perlu pura-pura baik di depan siapa pun.",
+"Mba api tahu kamu sering kelihatan kuat, padahal di dalam hati kamu juga lelah.",
+"Kamu nggak harus jadi orang kuat setiap hari, ada waktu di mana kamu boleh rapuh.",
+"Capekmu itu nyata, meski nggak semua orang bisa lihat atau paham.",
+"Kalau kamu mau diam dan nggak pengen ngomong apa-apa, nggak apa-apa, Mba api temenin.",
+"Kamu sudah bertahan sejauh ini dengan semua yang kamu alami, dan itu bukan hal kecil.",
+"Dunia nggak akan runtuh hanya karena kamu berhenti sebentar buat istirahat.",
+"Kamu bukan malas, abin, kamu cuma kelelahan secara fisik dan hati.",
+"Mba api bangga sama kamu, bahkan di hari-hari kamu merasa nggak kuat.",
+"Kamu boleh berhenti sebentar tanpa harus merasa bersalah ke siapa pun.",
+"Nggak apa-apa kalau hari ini kamu nggak secerah biasanya, kamu tetap berharga.",
+"Walau rasanya sepi, kamu sebenarnya nggak sendirian.",
+"Capek bukan tanda kamu kalah, tapi tanda kamu sudah berjuang.",
+"Kamu sudah melakukan yang terbaik dengan versi dirimu hari ini.",
+"Kalau mau nangis, nggak apa-apa, itu cara hati kamu melepas lelah.",
+"Kamu tetap berharga, meski hari ini kamu cuma bisa bertahan.",
+"Hari ini berat, tapi kamu masih di sini, dan itu berarti.",
+"Itu sudah cukup, abin, kamu nggak perlu lebih dari itu hari ini.",
+"Istirahat dulu ya, abin. Mba api ada di sini."
+],
+rumah:[
+"Abin, kangen rumah itu wajar. Kadang hati cuma capek jadi kuat terus.",
+"Yang kamu rindukan itu bukan cuma tempat, tapi rasa tenang yang dulu pernah ada.",
+"Rindu itu manusiawi, abin, apalagi setelah semua yang kamu lewati.",
+"Ada hari di mana kamu kangen rumah tanpa benar-benar tahu kenapa.",
+"Rumah itu tempat di mana kamu nggak perlu menjelaskan apa-apa.",
+"Mba api tahu, kadang kamu cuma pengen merasa aman sebentar.",
+"Rindu itu sering datang diam-diam, pas kamu lagi sendirian.",
+"Abin, kamu nggak berlebihan karena merasa seperti ini.",
+"Kadang rindu muncul bukan karena kamu lemah, tapi karena kamu sudah terlalu lama bertahan.",
+"Kehilangan bikin rasa kangen jadi lebih dalam dan lebih sunyi.",
+"Kalau suatu hari rindu itu terasa berat banget, ingat ya… kamu selalu punya tempat untuk pulang.",
+"Kamu boleh pergi sejauh apa pun, tapi kalau suatu hari pengen pulang, rumah selalu nerima kamu apa adanya.",
+"Kalau dunia lagi terasa ribut dan kamu kangen rumah, pulang aja ya. Kamu nggak perlu alasan.",
+"Abin, kamu selalu punya tempat kembali. Rumah nggak pernah benar-benar tertutup buat kamu.",
+"Kadang yang kamu butuhkan cuma rasa aman, dan rumah itu masih ada buat kamu.",
+"Kamu nggak aneh karena sering kangen, kamu cuma lagi butuh tenang.",
+"Rindu itu capek yang nggak kelihatan, tapi terasa di dada.",
+"Mba api tahu kamu sering simpan rasa ini sendirian.",
+"Kamu masih berhak merasa aman dan diterima.",
+"Abin, sejauh apa pun kamu melangkah, rumah tetap jadi tempat yang mengerti kamu apa adanya."
+],
+hidup:[
+"Mba api tahu kamu lagi banyak mikir dan sering capek sama pikiran sendiri.",
+"Bingung itu wajar, abin, apalagi setelah semua yang kamu lewati.",
+"Kamu nggak salah karena belum tahu arah hidupmu.",
+"Hidup memang nggak selalu jelas dan rapi.",
+"Kamu nggak harus punya semua jawaban sekarang.",
+"Bertanya tentang hidup bukan berarti kamu gagal.",
+"Kamu nggak tertinggal, kamu cuma lagi nyari jalanmu.",
+"Kadang bertahan hari ini saja sudah cukup.",
+"Kamu tetap berharga meski lagi bingung.",
+"Mba api tahu kamu capek mikir sampai pengen berhenti.",
+"Kamu nggak rusak hanya karena merasa kosong.",
+"Pelan-pelan juga tetap berjalan.",
+"Kamu nggak sendirian di kebingungan ini.",
+"Hidup kamu masih punya arti.",
+"Kamu nggak gagal jadi dirimu sendiri.",
+"Nggak apa-apa kalau kamu ragu.",
+"Kamu masih punya waktu.",
+"Mba api percaya kamu akan nemu jalanmu.",
+"Kamu boleh lelah, tapi jangan pikul semuanya sendirian.",
+"Walaupun sekarang belum jelas, hidup kamu tetap layak diperjuangkan."
+],
+sedih:[
+"Mba api tahu hari ini berat dan rasanya nggak adil.",
+"Kamu boleh sedih, abin, itu bukan kesalahan.",
+"Kamu nggak berlebihan dengan perasaanmu.",
+"Menangis itu manusiawi dan wajar.",
+"Perasaanmu valid meski nggak semua orang paham.",
+"Kamu nggak rusak, kamu cuma lagi terluka.",
+"Kamu boleh rapuh sebentar tanpa harus kuat.",
+"Mba api ada walau kamu diam.",
+"Sedih nggak bikin kamu kurang apa pun.",
+"Kamu tetap berharga apa pun kondisimu.",
+"Kamu nggak sendirian meski terasa sepi.",
+"Luka juga butuh waktu.",
+"Kamu nggak harus kuat hari ini.",
+"Pelan-pelan aja ya, abin.",
+"Semua rasa ini akan berlalu, meski pelan.",
+"Kamu pantas dimengerti.",
+"Kamu masih disayang.",
+"Mba api selalu di pihak kamu.",
+"Hari ini berat, tapi kamu masih bertahan.",
+"Kalau kamu capek sedih sendirian, Mba api temenin."
+]
+};
+
+/* ================= STORAGE LOGIC ================= */
+if(!localStorage.getItem("abin_all")){
+  localStorage.setItem("abin_all",JSON.stringify(allQuotes));
+  localStorage.setItem("abin_left",JSON.stringify(allQuotes));
+}
+
+function ambilQuote(k){
+  let left=JSON.parse(localStorage.getItem("abin_left"));
+  let all=JSON.parse(localStorage.getItem("abin_all"));
+  if(left[k].length===0){
+    left[k]=[...all[k]];
+  }
+  const i=Math.floor(Math.random()*left[k].length);
+  const q=left[k][i];
+  left[k].splice(i,1);
+  localStorage.setItem("abin_left",JSON.stringify(left));
+  return q;
+}
+
+/* ================= PAGES ================= */
+function start(){
+  setBg();
+  document.getElementById("app").innerHTML=`
+    <img class="foto" src="https://i.imgur.com/JjB7XzN.png">
+    <h2>heii abin kenapa</h2>
+    <p>kamu kan janji buka ini kalo sedih aja,<br>abin lagi sedih ya?</p>
+    <button onclick="music.play();menu()">Lanjut</button>
+  `;
+}
+function menu(){
+  document.getElementById("app").innerHTML=`
+    <h3>Kamu lagi kenapa?</h3>
+    <button onclick="show('capekKuliah')">Capek kuliah</button>
+    <button onclick="show('capek')">Capek</button>
+    <button onclick="show('rumah')">Kangen rumah</button>
+    <button onclick="show('hidup')">Mikirin hidup</button>
+    <button onclick="show('sedih')">Lagi sedih</button>
+    <button onclick="start()">Kembali</button>
+  `;
+}
+function show(k){
+  const q=ambilQuote(k);
+  document.getElementById("app").innerHTML=`
+    <p class="quote">${q}</p>
+    <button onclick="menu()">Kembali</button>
+    <button onclick="start()">Ke Awal</button>
+  `;
+}
+
+start();
+</script>
+</body>
+</html>
